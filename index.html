@@ -6,749 +6,362 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b14">
 <meta name="author" content="Ibodullayev Shokhruz">
-<meta name="description" content="NEXUS UZ Gaming - Discover games, explore adventures and enter the gaming world.">
-
-<title>NEXUS UZ | Gaming Universe</title>
+<meta name="description" content="NEXUS_UZ Gaming Universe - Discover popular games and official download pages.">
+<title>NEXUS_UZ | Gaming Universe</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    background: #080b14;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
 :root {
-    --blue: #00e5ff;
-    --panel: #101827;
-    --muted: #aab6c9;
+--bg:#080b14;
+--panel:#101827;
+--line:#22334c;
+--cyan:#00e5ff;
+--muted:#aab6c9;
 }
-
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {background:var(--bg);color:white;font-family:Arial,sans-serif}
 header {
-    background: #0d1220ee;
-    border-bottom: 1px solid #20314a;
-    padding: 18px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(12px);
+position:sticky;top:0;z-index:20;
+display:flex;align-items:center;justify-content:space-between;
+gap:18px;padding:17px 7%;
+background:#090e19ee;border-bottom:1px solid var(--line);
+backdrop-filter:blur(14px)
 }
-
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    color: var(--blue);
-    letter-spacing: 2px;
-}
-
-.logo span { color: white; }
-
-nav {
-    display: flex;
-    gap: 20px;
-}
-
-nav a {
-    color: #c4ccda;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover { color: var(--blue); }
-
+.logo {font-size:25px;font-weight:900;letter-spacing:2px;color:var(--cyan)}
+.logo span {color:white}
+nav {display:flex;gap:22px;flex-wrap:wrap}
+nav a {color:#c4ccda;text-decoration:none;font-size:14px}
+nav a:hover {color:var(--cyan)}
 .hero {
-    min-height: 440px;
-    padding: 90px 8%;
-    background:
-    radial-gradient(ellipse at 80% 50%, #123b65 0%, transparent 55%),
-    linear-gradient(120deg, #10192b, #080b14);
+min-height:470px;padding:90px 8%;
+display:flex;align-items:center;
+background:linear-gradient(90deg,#080b14f5,#080b1480,#080b1430),
+url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85") center/cover;
+border-bottom:1px solid var(--line)
 }
-
-.tag {
-    display: inline-block;
-    border: 1px solid #00e5ff66;
-    padding: 9px 15px;
-    border-radius: 30px;
-    color: var(--blue);
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 8vw, 65px);
-    font-weight: 900;
-    line-height: 1.1;
-}
-
-.hero h1 span { color: var(--blue); }
-
-.hero p {
-    color: var(--muted);
-    margin-top: 20px;
-    max-width: 500px;
-    line-height: 1.8;
-}
-
+.hero-content {max-width:650px}
+.eyebrow {color:var(--cyan);font-weight:bold;letter-spacing:3px;font-size:12px;margin-bottom:18px}
+h1 {font-size:clamp(42px,8vw,76px);line-height:1.02;font-weight:900}
+h1 span,.accent {color:var(--cyan)}
+.hero p {max-width:510px;color:#c1cada;line-height:1.75;margin-top:20px}
 .main-btn {
-    display: inline-block;
-    background: var(--blue);
-    color: #06101b;
-    padding: 14px 25px;
-    border-radius: 7px;
-    margin-top: 27px;
-    font-weight: bold;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
+display:inline-block;margin-top:27px;padding:14px 23px;
+border-radius:8px;background:var(--cyan);color:#06101b;
+font-weight:900;text-decoration:none;border:0;cursor:pointer
 }
-
-.main-btn:hover { background: white; }
-
-.stats {
-    display: flex;
-    gap: 35px;
-    margin-top: 35px;
-    flex-wrap: wrap;
-}
-
-.stats h2 { color: var(--blue); }
-.stats p { font-size: 12px; margin-top: 5px; }
-
-section { padding: 60px 7%; }
-
-.section-title {
-    font-size: 28px;
-    margin-bottom: 25px;
-}
-
-.section-title span { color: var(--blue); }
-
+.main-btn:hover {background:white}
+.stats {display:flex;gap:35px;margin-top:35px;flex-wrap:wrap}
+.stats h2 {color:var(--cyan);font-size:24px}
+.stats p {margin:5px 0 0;font-size:11px;color:var(--muted)}
+section {padding:60px 7%}
+.section-head {display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.section-title {font-size:29px}
+.section-sub {color:var(--muted);font-size:14px;margin-top:8px}
 .search-box {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #253750;
-    background: var(--panel);
-    color: white;
-    border-radius: 8px;
-    outline: none;
-    margin-bottom: 20px;
-    font-size: 15px;
+width:100%;padding:15px 17px;border:1px solid var(--line);
+background:var(--panel);color:white;border-radius:9px;
+outline:none;margin-bottom:17px;font-size:15px
 }
-
-.search-box:focus { border-color: var(--blue); }
-
-.filters {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
+.search-box:focus {border-color:var(--cyan)}
+.filters {display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
 .filter-btn {
-    padding: 10px 17px;
-    border: 1px solid #26364e;
-    background: var(--panel);
-    color: white;
-    border-radius: 20px;
-    cursor: pointer;
+padding:10px 17px;border:1px solid var(--line);
+background:var(--panel);color:white;border-radius:22px;cursor:pointer
 }
-
-.filter-btn.active,
-.filter-btn:hover {
-    background: var(--blue);
-    color: #07111b;
-}
-
-.games {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
+.filter-btn.active,.filter-btn:hover {background:var(--cyan);color:#07111b}
+.games {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .game-card {
-    background: var(--panel);
-    border: 1px solid #1c2c42;
-    border-radius: 13px;
-    overflow: hidden;
-    transition: .3s;
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;overflow:hidden;transition:.25s
 }
-
-.game-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--blue);
-    box-shadow: 0 10px 30px #00e5ff18;
+.game-card:hover {transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 12px 35px #00e5ff16}
+.game-art {height:175px;position:relative;overflow:hidden;background:#17243a}
+.game-art img {width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.game-card:hover .game-art img {transform:scale(1.06)}
+.game-tag {
+position:absolute;top:12px;left:12px;background:#07111bdc;
+color:var(--cyan);border:1px solid #00e5ff66;
+border-radius:20px;padding:6px 10px;font-size:11px;font-weight:bold
 }
-
-.game-image {
-    height: 165px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 55px;
+.game-info {padding:18px}
+.game-info h3 {font-size:19px;margin-bottom:9px}
+.game-info p {color:var(--muted);font-size:13px;line-height:1.55;min-height:41px}
+.game-actions {display:flex;gap:9px;margin-top:16px}
+.game-actions a,.game-actions button {
+flex:1;text-align:center;padding:11px 8px;border-radius:7px;
+font-weight:bold;font-size:12px;text-decoration:none;cursor:pointer;
+border:1px solid var(--cyan)
 }
-
-.game-image h3 {
-    font-size: 17px;
-    letter-spacing: 2px;
-}
-
-.pubg { background: linear-gradient(135deg,#75431c,#21150d); }
-.minecraft { background: linear-gradient(135deg,#326c39,#122318); }
-.gta { background: linear-gradient(135deg,#3d4354,#111827); }
-.freefire { background: linear-gradient(135deg,#873a20,#25120e); }
-
-.game-info { padding: 19px; }
-
-.game-info h3 { margin-bottom: 10px; }
-
-.game-info p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 62px;
-}
-
-.game-type {
-    display: inline-block;
-    color: var(--blue);
-    background: #1b2a40;
-    padding: 7px 10px;
-    border-radius: 20px;
-    font-size: 10px;
-    margin-top: 12px;
-}
-
-.game-info button,
-.download-btn {
-    display: block;
-    width: 100%;
-    margin-top: 17px;
-    padding: 12px;
-    background: var(--blue);
-    color: #06101b;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.game-info button:hover,
-.download-btn:hover { background: white; }
-
-.download-btn.secondary {
-    background: #26364e;
-    color: white;
-}
-
-.download-btn.secondary:hover {
-    background: #344966;
-}
-
-.news {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 18px;
-}
-
-.news-card {
-    background: var(--panel);
-    border: 1px solid #24334b;
-    border-radius: 10px;
-    padding: 22px;
-}
-
-.news-card .emoji { font-size: 32px; }
-
-.news-card h3 { margin: 15px 0 10px; }
-
-.news-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.about {
-    background: #0d1422;
-    text-align: center;
-}
-
-.about p {
-    color: var(--muted);
-    max-width: 700px;
-    margin: 15px auto;
-    line-height: 1.9;
-}
-
-.creator {
-    color: var(--blue);
-    font-weight: bold;
-}
-
-footer {
-    padding: 30px 20px;
-    text-align: center;
-    color: #8592a6;
-    font-size: 13px;
-    border-top: 1px solid #1b293c;
-    line-height: 2;
-}
-
-footer span { color: var(--blue); }
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: #000c;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.modal-content {
-    background: #111c2e;
-    border: 1px solid var(--blue);
-    padding: 28px;
-    width: 100%;
-    max-width: 400px;
-    border-radius: 12px;
-}
-
-.modal-content h2 {
-    color: var(--blue);
-    margin-bottom: 15px;
-}
-
-.modal-content p {
-    color: #c0ccdc;
-    line-height: 1.7;
-}
-
-.close {
-    float: right;
-    color: white;
-    background: none;
-    border: none;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-.no-result {
-    color: var(--muted);
-    text-align: center;
-    padding: 30px;
-    display: none;
-}
-
-@media(max-width:600px) {
-    header {
-        padding: 16px;
-        flex-wrap: wrap;
-        gap: 14px;
-    }
-
-    nav { gap: 13px; }
-    nav a { font-size: 12px; }
-
-    .hero { padding: 65px 7%; }
-
-    section { padding: 42px 5%; }
-
-    .stats { gap: 20px; }
+.download {background:var(--cyan);color:#06101b}
+.details {background:transparent;color:var(--cyan)}
+.game-actions a:hover,.game-actions button:hover {background:white;color:#07111b}
+.no-result {display:none;text-align:center;color:var(--muted);padding:30px}
+.feature-grid,.news {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feature,.news-card {background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.feature .emoji,.news-card .emoji {font-size:30px}
+.feature h3,.news-card h3 {margin:13px 0 9px}
+.feature p,.news-card p {color:var(--muted);font-size:14px;line-height:1.65}
+.about {text-align:center;background:#0d1422}
+.about p {max-width:680px;margin:15px auto;color:var(--muted);line-height:1.8}
+.creator {margin-top:24px;color:var(--cyan);font-weight:bold;letter-spacing:1px}
+footer {padding:27px 15px;text-align:center;color:#8592a6;font-size:13px;border-top:1px solid var(--line)}
+footer span {color:var(--cyan)}
+.modal {display:none;position:fixed;inset:0;z-index:50;background:#000c;justify-content:center;align-items:center;padding:20px}
+.modal-content {width:100%;max-width:420px;background:#111c2e;border:1px solid var(--cyan);border-radius:14px;padding:25px}
+.modal-content h2 {color:var(--cyan);margin:12px 0}
+.modal-content p {color:#c0ccdc;line-height:1.65}
+.close {float:right;border:0;background:none;color:white;font-size:27px;cursor:pointer}
+.modal-note {font-size:12px;color:#91a0b5;margin-top:15px}
+@media(max-width:650px) {
+header {padding:15px 5%;align-items:flex-start;flex-direction:column}
+nav {gap:14px}
+nav a {font-size:13px}
+.hero {min-height:430px;padding:65px 6%;background-position:58% center}
+section {padding:45px 5%}
+.stats {gap:22px}
+.game-art {height:160px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-    <div class="logo">NEXUS<span>_UZ</span></div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#games">Games</a>
-        <a href="#news">News</a>
-        <a href="#about">About</a>
-    </nav>
+<div class="logo">NEXUS<span>_UZ</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#games">Games</a>
+<a href="#features">Features</a>
+<a href="#news">News</a>
+<a href="#about">About</a>
+</nav>
 </header>
 
-<!-- HERO -->
-
-<div class="hero" id="home">
-
-    <div class="tag">WELCOME TO THE GAMING UNIVERSE</div>
-
-    <h1>ENTER THE<br>
-    <span>NEXUS WORLD</span></h1>
-
-    <p>
-        Discover amazing games, explore new worlds
-        and find your next adventure.
-        Your gaming journey starts here.
-    </p>
-
-    <a href="#games" class="main-btn">EXPLORE GAMES →</a>
-
-    <div class="stats">
-        <div><h2>04+</h2><p>GAMES</p></div>
-        <div><h2>24/7</h2><p>GAMING</p></div>
-        <div><h2>UZ</h2><p>COMMUNITY</p></div>
-    </div>
-
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">WELCOME TO THE GAMING UNIVERSE</div>
+<h1>ENTER THE<br><span>NEXUS WORLD</span></h1>
+<p>Discover popular games, explore new adventures and find official game pages — all in one place.</p>
+<a class="main-btn" href="#games">EXPLORE GAMES →</a>
+<div class="stats">
+<div><h2>06+</h2><p>FEATURED GAMES</p></div>
+<div><h2>24/7</h2><p>GAMING ENERGY</p></div>
+<div><h2>UZ</h2><p>CREATED IN UZBEKISTAN</p></div>
 </div>
-
-<!-- GAMES -->
+</div>
+</section>
 
 <section id="games">
+<div class="section-head">
+<div>
+<h2 class="section-title">POPULAR <span class="accent">GAMES</span></h2>
+<p class="section-sub">Find a game and open its official download page.</p>
+</div>
+</div>
 
-    <h2 class="section-title">
-        POPULAR <span>GAMES</span>
-    </h2>
+<input id="search" class="search-box" type="search" placeholder="Search games..." aria-label="Search games">
 
-    <input
-        type="text"
-        id="search"
-        class="search-box"
-        placeholder="🔍 Search games..."
-        aria-label="Search games"
-    >
+<div class="filters">
+<button class="filter-btn active" data-category="all">All</button>
+<button class="filter-btn" data-category="battle">Battle</button>
+<button class="filter-btn" data-category="adventure">Adventure</button>
+<button class="filter-btn" data-category="action">Action</button>
+<button class="filter-btn" data-category="sandbox">Sandbox</button>
+</div>
 
-    <div class="filters">
-        <button class="filter-btn active" data-category="all">All</button>
-        <button class="filter-btn" data-category="battle">Battle</button>
-        <button class="filter-btn" data-category="adventure">Adventure</button>
-        <button class="filter-btn" data-category="action">Action</button>
-    </div>
+<div class="games" id="gamesList">
 
-    <div class="games" id="gamesList">
+<article class="game-card" data-category="battle" data-name="pubg mobile">
+<div class="game-art">
+<img loading="lazy" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Gaming tournament">
+<span class="game-tag">BATTLE ROYALE</span>
+</div>
+<div class="game-info">
+<h3>PUBG Mobile</h3>
+<p>Drop into the battlefield, team up and fight to be the last one standing.</p>
+<div class="game-actions">
+<a class="download" href="https://play.google.com/store/apps/details?id=com.tencent.ig" target="_blank" rel="noopener">DOWNLOAD</a>
+<button class="details" onclick="showGame('PUBG Mobile','A battle royale game by Level Infinite. The button opens its Google Play listing.')">DETAILS</button>
+</div>
+</div>
+</article>
 
-        <!-- PUBG -->
+<article class="game-card" data-category="sandbox" data-name="minecraft">
+<div class="game-art">
+<img loading="lazy" src="https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=900&q=80" alt="Block building game landscape">
+<span class="game-tag">SANDBOX</span>
+</div>
+<div class="game-info">
+<h3>Minecraft</h3>
+<p>Build, explore and create your own world, one block at a time.</p>
+<div class="game-actions">
+<a class="download" href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank" rel="noopener">DOWNLOAD</a>
+<button class="details" onclick="showGame('Minecraft','A creative sandbox game by Mojang. The button opens its Google Play listing.')">DETAILS</button>
+</div>
+</div>
+</article>
 
-        <article class="game-card"
-        data-category="battle" data-name="pubg mobile">
+<article class="game-card" data-category="action" data-name="gta v grand theft auto v">
+<div class="game-art">
+<img loading="lazy" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80" alt="Night city skyline">
+<span class="game-tag">ACTION</span>
+</div>
+<div class="game-info">
+<h3>Grand Theft Auto V</h3>
+<p>Explore a detailed open-world action game on supported platforms.</p>
+<div class="game-actions">
+<a class="download" href="https://www.rockstargames.com/gta-v" target="_blank" rel="noopener">OFFICIAL PAGE</a>
+<button class="details" onclick="showGame('Grand Theft Auto V','GTA V is available for supported console and PC platforms. This is not an Android APK download.')">DETAILS</button>
+</div>
+</div>
+</article>
 
-            <div class="game-image pubg">
-                🎯
-                <h3>PUBG MOBILE</h3>
-            </div>
+<article class="game-card" data-category="battle" data-name="free fire garena">
+<div class="game-art">
+<img loading="lazy" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80" alt="Gaming setup">
+<span class="game-tag">BATTLE ROYALE</span>
+</div>
+<div class="game-info">
+<h3>Free Fire</h3>
+<p>Jump into quick matches and test your skills in fast-paced battles.</p>
+<div class="game-actions">
+<a class="download" href="https://play.google.com/store/apps/details?id=com.dts.freefireth" target="_blank" rel="noopener">DOWNLOAD</a>
+<button class="details" onclick="showGame('Free Fire','A mobile battle royale game. The button opens its Google Play listing.')">DETAILS</button>
+</div>
+</div>
+</article>
 
-            <div class="game-info">
-                <h3>PUBG Mobile</h3>
-                <p>Enter the battlefield and experience exciting battle royale action.</p>
+<article class="game-card" data-category="adventure" data-name="roblox">
+<div class="game-art">
+<img loading="lazy" src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80" alt="Colorful gaming controller">
+<span class="game-tag">ADVENTURE</span>
+</div>
+<div class="game-info">
+<h3>Roblox</h3>
+<p>Discover experiences, play with friends and explore creative worlds.</p>
+<div class="game-actions">
+<a class="download" href="https://play.google.com/store/apps/details?id=com.roblox.client" target="_blank" rel="noopener">DOWNLOAD</a>
+<button class="details" onclick="showGame('Roblox','Explore millions of community-created experiences. The button opens Google Play.')">DETAILS</button>
+</div>
+</div>
+</article>
 
-                <span class="game-type">BATTLE ROYALE</span>
+<article class="game-card" data-category="adventure" data-name="among us">
+<div class="game-art">
+<img loading="lazy" src="https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=900&q=80" alt="Colorful video game artwork">
+<span class="game-tag">ADVENTURE</span>
+</div>
+<div class="game-info">
+<h3>Among Us</h3>
+<p>Work together, complete tasks and figure out who the impostor is.</p>
+<div class="game-actions">
+<a class="download" href="https://play.google.com/store/apps/details?id=com.innersloth.spacemafia" target="_blank" rel="noopener">DOWNLOAD</a>
+<button class="details" onclick="showGame('Among Us','A multiplayer social deduction game. The button opens Google Play.')">DETAILS</button>
+</div>
+</div>
+</article>
 
-                <button onclick="showGame('PUBG Mobile','Compete in exciting battle royale matches and test your skills.')">
-                    VIEW DETAILS
-                </button>
-
-                <a class="download-btn"
-                href="https://play.google.com/store/apps/details?id=com.tencent.ig"
-                target="_blank" rel="noopener noreferrer">
-                    DOWNLOAD GAME →
-                </a>
-            </div>
-        </article>
-
-        <!-- MINECRAFT -->
-
-        <article class="game-card"
-        data-category="adventure" data-name="minecraft">
-
-            <div class="game-image minecraft">
-                ⛏️
-                <h3>MINECRAFT</h3>
-            </div>
-
-            <div class="game-info">
-                <h3>Minecraft</h3>
-                <p>Build incredible structures, explore infinite worlds and create adventures.</p>
-
-                <span class="game-type">SANDBOX / ADVENTURE</span>
-
-                <button onclick="showGame('Minecraft','Explore, build and create your own amazing world.')">
-                    VIEW DETAILS
-                </button>
-
-                <a class="download-btn"
-                href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
-                target="_blank" rel="noopener noreferrer">
-                    DOWNLOAD GAME →
-                </a>
-            </div>
-        </article>
-
-        <!-- GTA V -->
-
-        <article class="game-card"
-        data-category="action" data-name="gta v">
-
-            <div class="game-image gta">
-                🚘
-                <h3>GTA V</h3>
-            </div>
-
-            <div class="game-info">
-                <h3>GTA V</h3>
-                <p>Explore a massive open world and experience an action adventure.</p>
-
-                <span class="game-type">OPEN WORLD / ACTION</span>
-
-                <button onclick="showGame('GTA V','Grand Theft Auto V is an open-world action game. Check the official Rockstar website for platform information.')">
-                    VIEW DETAILS
-                </button>
-
-                <a class="download-btn secondary"
-                href="https://www.rockstargames.com/gta-v"
-                target="_blank" rel="noopener noreferrer">
-                    OFFICIAL WEBSITE →
-                </a>
-            </div>
-        </article>
-
-        <!-- FREE FIRE -->
-
-        <article class="game-card"
-        data-category="battle" data-name="free fire">
-
-            <div class="game-image freefire">
-                🔥
-                <h3>FREE FIRE</h3>
-            </div>
-
-            <div class="game-info">
-                <h3>Free Fire</h3>
-                <p>Enjoy fast-paced matches and exciting multiplayer battles.</p>
-
-                <span class="game-type">BATTLE ROYALE</span>
-
-                <button onclick="showGame('Free Fire','Experience fast-paced battle royale gameplay and compete with other players.')">
-                    VIEW DETAILS
-                </button>
-
-                <a class="download-btn"
-                href="https://play.google.com/store/apps/details?id=com.dts.freefireth"
-                target="_blank" rel="noopener noreferrer">
-                    DOWNLOAD GAME →
-                </a>
-            </div>
-        </article>
-
-    </div>
-
-    <div class="no-result" id="noResult">
-        No games found!
-    </div>
-
+</div>
+<div class="no-result" id="noResult">No games found. Try another search.</div>
 </section>
 
-<!-- NEWS -->
+<section id="features">
+<div class="section-head">
+<div>
+<h2 class="section-title">WHY <span class="accent">NEXUS_UZ?</span></h2>
+<p class="section-sub">A simple place to discover your next game.</p>
+</div>
+</div>
+<div class="feature-grid">
+<div class="feature"><div class="emoji">🎮</div><h3>Game Discovery</h3><p>Explore a growing collection of popular games and genres.</p></div>
+<div class="feature"><div class="emoji">🔎</div><h3>Easy Search</h3><p>Find games quickly with search and category filters.</p></div>
+<div class="feature"><div class="emoji">🛡️</div><h3>Official Pages</h3><p>Download links lead to official stores or publisher websites. Always check the publisher before installing.</p></div>
+</div>
+</section>
 
 <section id="news">
-
-    <h2 class="section-title">
-        GAMING <span>NEWS</span>
-    </h2>
-
-    <div class="news">
-
-        <div class="news-card">
-            <div class="emoji">🎮</div>
-            <h3>Gaming World</h3>
-            <p>Discover your favorite games and explore new gaming experiences.</p>
-        </div>
-
-        <div class="news-card">
-            <div class="emoji">🚀</div>
-            <h3>New Adventures</h3>
-            <p>Explore exciting worlds, challenges and adventures.</p>
-        </div>
-
-        <div class="news-card">
-            <div class="emoji">⚡</div>
-            <h3>NEXUS Updates</h3>
-            <p>Stay tuned for new games and future website updates.</p>
-        </div>
-
-    </div>
-
+<div class="section-head">
+<div>
+<h2 class="section-title">GAMING <span class="accent">HUB</span></h2>
+<p class="section-sub">A universe of games, creativity and community.</p>
+</div>
+</div>
+<div class="news">
+<div class="news-card"><div class="emoji">🚀</div><h3>New Adventures</h3><p>Discover new worlds, challenges and ways to play.</p></div>
+<div class="news-card"><div class="emoji">⚡</div><h3>NEXUS Updates</h3><p>More games and new features are planned for future updates.</p></div>
+<div class="news-card"><div class="emoji">🌍</div><h3>Gaming Community</h3><p>Built for players who enjoy exploring the gaming universe.</p></div>
+</div>
 </section>
-
-<!-- ABOUT CREATOR -->
 
 <section class="about" id="about">
-
-    <h2 class="section-title">
-        ABOUT <span>NEXUS UZ</span>
-    </h2>
-
-    <p>
-        NEXUS UZ is an independent gaming website
-        created for people who love video games.
-        Our goal is to make discovering games
-        simple and enjoyable.
-    </p>
-
-    <p>
-        <strong>FOUNDER & CREATOR</strong><br>
-        <span class="creator">Ibodullayev Shokhruz</span>
-    </p>
-
-    <h2 style="color:#00e5ff;margin-top:25px;font-size:21px;">
-        YOUR GAME. YOUR WORLD. YOUR NEXUS.
-    </h2>
-
+<h2 class="section-title">ABOUT <span class="accent">NEXUS_UZ</span></h2>
+<p>NEXUS_UZ is an independent gaming discovery website created to help players explore popular games and find their official pages. It is a fan-made project and is not affiliated with the game publishers.</p>
+<div class="creator">CREATED BY IBODULLAYEV SHOKHRUZ</div>
+<h2 style="color:var(--cyan);margin-top:22px;font-size:19px;">YOUR GAME. YOUR WORLD. YOUR NEXUS.</h2>
 </section>
+</main>
 
-<!-- FOOTER -->
+<footer>© 2026 <span>NEXUS_UZ</span> | Created by Ibodullayev Shokhruz</footer>
 
-<footer>
-    © 2026 <span>NEXUS_UZ GAMING</span>
-    <br>
-    Created by <span>Ibodullayev Shokhruz</span>
-    <br>
-    All Rights Reserved.
-</footer>
-
-<!-- GAME DETAILS MODAL -->
-
-<div class="modal" id="gameModal">
-
-    <div class="modal-content">
-
-        <button class="close" onclick="closeGame()">×</button>
-
-        <h2 id="modalTitle">Game</h2>
-
-        <p id="modalDescription"></p>
-
-        <button class="main-btn" onclick="closeGame()">
-            CLOSE
-        </button>
-
-    </div>
-
+<div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-content">
+<button class="close" onclick="closeGame()" aria-label="Close">×</button>
+<h2 id="modalTitle">Game</h2>
+<p id="modalDescription"></p>
+<p class="modal-note">NEXUS_UZ links to official game stores or publisher pages. Availability may vary by country and device.</p>
+<button class="main-btn" onclick="closeGame()">GOT IT</button>
+</div>
 </div>
 
 <script>
-
-// GAME SEARCH
-
-const search = document.getElementById("search");
-const cards = document.querySelectorAll(".game-card");
+const searchInput = document.getElementById("search");
+const cards = [...document.querySelectorAll(".game-card")];
 const noResult = document.getElementById("noResult");
-
 let activeCategory = "all";
 
 function filterGames() {
+const query = searchInput.value.trim().toLowerCase();
+let visible = 0;
 
-    let query = search.value.toLowerCase().trim();
-    let visible = 0;
-
-    cards.forEach(card => {
-
-        let name = card.dataset.name;
-        let category = card.dataset.category;
-
-        let matchesSearch = name.includes(query);
-
-        let matchesCategory =
-            activeCategory === "all" ||
-            category === activeCategory;
-
-        if (matchesSearch && matchesCategory) {
-            card.style.display = "block";
-            visible++;
-        } else {
-            card.style.display = "none";
-        }
-
-    });
-
-    noResult.style.display =
-        visible === 0 ? "block" : "none";
-}
-
-search.addEventListener("input", filterGames);
-
-
-// GAME CATEGORIES
-
-document.querySelectorAll(".filter-btn").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        document.querySelectorAll(".filter-btn")
-        .forEach(btn => btn.classList.remove("active"));
-
-        button.classList.add("active");
-
-        activeCategory = button.dataset.category;
-
-        filterGames();
-
-    });
-
+cards.forEach(card => {
+const matchesSearch = card.dataset.name.includes(query);
+const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+const show = matchesSearch && matchesCategory;
+card.style.display = show ? "" : "none";
+if (show) visible++;
 });
 
+noResult.style.display = visible ? "none" : "block";
+}
 
-// GAME DETAILS
+searchInput.addEventListener("input", filterGames);
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+button.addEventListener("click", () => {
+document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+button.classList.add("active");
+activeCategory = button.dataset.category;
+filterGames();
+});
+});
 
 function showGame(title, description) {
-
-    document.getElementById("modalTitle").textContent = title;
-
-    document.getElementById("modalDescription").textContent =
-        description;
-
-    document.getElementById("gameModal").style.display = "flex";
+document.getElementById("modalTitle").textContent = title;
+document.getElementById("modalDescription").textContent = description;
+document.getElementById("gameModal").style.display = "flex";
 }
 
 function closeGame() {
-    document.getElementById("gameModal").style.display = "none";
+document.getElementById("gameModal").style.display = "none";
 }
 
-
-// CLOSE MODAL OUTSIDE
-
-document.getElementById("gameModal")
-.addEventListener("click", function(event) {
-
-    if (event.target === this) {
-        closeGame();
-    }
-
+document.getElementById("gameModal").addEventListener("click", event => {
+if (event.target.id === "gameModal") closeGame();
 });
 
-
-// CLOSE WITH ESCAPE
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-        closeGame();
-    }
-
+document.addEventListener("keydown", event => {
+if (event.key === "Escape") closeGame();
 });
-
 </script>
-
 </body>
 </html>
