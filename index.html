@@ -4,210 +4,502 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b14">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="NEXUS_UZ - Gaming Universe. Discover mobile and PC games.">
 <title>NEXUS_UZ | Gaming Universe</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080b14;color:white;font-family:Arial,sans-serif}
-header{padding:22px 5%;background:#101729;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:900;color:#00e5ff}
-select,input{background:#18243a;color:white;padding:12px;border:1px solid #30425d;border-radius:9px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#101c39,#21113c)}
-.hero h1{font-size:40px;color:#00e5ff}
-.hero p{margin:15px;color:#ccd6e8}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px 18px;background:#00d9ff;color:#06101b;font-weight:bold}
-section{padding:30px 5%}
-h2{margin-bottom:20px;color:#00e5ff}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:17px}
-.game{background:#121d30;border:1px solid #253653;border-radius:13px;overflow:hidden}
-.game img{width:100%;height:145px;object-fit:cover}
-.game h3{font-size:16px;padding:10px}
-.game p{padding:0 10px 10px;color:#aab8ce;font-size:13px}
-.game button{margin:0 10px 12px;width:calc(100% - 20px)}
-.wheelbox{text-align:center;background:#121d30;padding:25px;border-radius:18px}
-canvas{max-width:100%;height:auto}
-#result{margin:18px;font-size:20px;color:#00e5ff}
-footer{text-align:center;padding:25px;background:#101729;color:#9cabc1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080b16;color:#fff;font-family:Arial,sans-serif}
+header{background:#101a2d;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #263a57;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:900;color:#00e5ff;letter-spacing:1px}
+select,input{background:#17243a;color:white;border:1px solid #344966;border-radius:9px;padding:12px}
+.hero{text-align:center;padding:75px 15px;background:radial-gradient(ellipse at top,#243f72,#12162c 55%,#080b16)}
+.hero h1{font-size:clamp(32px,7vw,60px);color:#00e5ff;text-shadow:0 0 25px #00bfff}
+.hero p{color:#c8d5eb;margin:18px 0 25px}
+button{border:0;border-radius:9px;padding:13px 18px;background:#00d9ff;color:#06101b;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 17px #00d9ff66}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+section{padding:38px 5%}
+h2{color:#00e5ff;margin-bottom:22px;font-size:25px}
+.stats{display:flex;justify-content:center;gap:38px;flex-wrap:wrap;margin-top:30px}
+.stat strong{display:block;color:#00e5ff;font-size:26px}
+.stat span{font-size:12px;color:#aabbd2}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+#search{flex:1;min-width:170px}
+#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:18px}
+.game{background:#111e32;border:1px solid #283d5b;border-radius:14px;overflow:hidden;transition:.25s}
+.game:hover{transform:translateY(-5px);border-color:#00e5ff;box-shadow:0 8px 25px #00bfff22}
+.game img{width:100%;height:155px;object-fit:cover;background:#1a2941;display:block}
+.game h3{font-size:16px;padding:12px 11px 6px}
+.game p{font-size:12px;color:#9fb2ce;padding:0 11px 12px}
+.game button{width:calc(100% - 22px);margin:0 11px 13px}
+.empty{text-align:center;color:#aabbd2;padding:30px}
+.wheelbox{background:linear-gradient(145deg,#162641,#111426);border:1px solid #35496b;border-radius:20px;padding:25px 12px;text-align:center}
+#wheel{width:320px;max-width:100%;height:auto}
+.pointer{font-size:28px;color:#ffce45;margin-bottom:-8px;position:relative;z-index:2}
+.chances{font-size:19px;color:#ffce45;margin:17px}
+#result{font-size:20px;font-weight:bold;color:#00e5ff;margin:20px 0}
+.note{font-size:12px;color:#aabbd2;line-height:1.7;margin-top:14px}
+footer{background:#101729;text-align:center;padding:35px;color:#a9b7cd;line-height:2}
+footer .logo{margin-bottom:10px}
+@media(max-width:500px){
+header{justify-content:center}
+header .logo{width:100%;text-align:center}
+section{padding:30px 4%}
+.hero{padding:55px 12px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">NEXUS_UZ</div>
-<select id="language" onchange="changeLanguage()">
-<option value="uz">🇺🇿 O‘zbekcha</option>
-<option value="en">🇬🇧 English</option>
-<option value="ru">🇷🇺 Русский</option>
-</select>
+ <div class="logo">NEXUS_UZ</div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="uz">🇺🇿 O‘zbekcha</option>
+  <option value="en">🇬🇧 English</option>
+  <option value="ru">🇷🇺 Русский</option>
+ </select>
 </header>
 
 <div class="hero">
-<h1>NEXUS GAMING UNIVERSE</h1>
-<p id="welcome">O‘yinlar olamiga xush kelibsiz!</p>
-<button onclick="document.getElementById('library').scrollIntoView()">O‘yinlarni ko‘rish</button>
+ <h1>NEXUS GAMING UNIVERSE</h1>
+ <p id="welcome">O‘yinlar olamiga xush kelibsiz!</p>
+ <button id="explore" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">O‘yinlarni ko‘rish</button>
+ <div class="stats">
+  <div class="stat"><strong>16+</strong><span>GAMES</span></div>
+  <div class="stat"><strong>3</strong><span>LANGUAGES</span></div>
+  <div class="stat"><strong>UZ</strong><span>GAMING</span></div>
+ </div>
 </div>
 
 <section id="library">
-<h2 id="gamesTitle">🎮 O‘yinlar katalogi</h2>
-<div class="controls">
-<input id="search" placeholder="O‘yin qidirish..." oninput="renderGames()">
-<select id="category" onchange="renderGames()">
-<option value="all">Barcha o‘yinlar</option>
-<option value="mobile">Mobile</option>
-<option value="pc">PC</option>
-</select>
-</div>
-<div id="games"></div>
+ <h2 id="gameTitle">🎮 O‘YINLAR KATALOGI</h2>
+ <div class="controls">
+  <input id="search" placeholder="O‘yin qidirish..." oninput="renderGames()">
+  <select id="category" onchange="renderGames()">
+   <option value="all" id="allText">Barcha o‘yinlar</option>
+   <option value="mobile">Mobile</option>
+   <option value="pc">PC</option>
+  </select>
+ </div>
+ <div id="games"></div>
 </section>
 
 <section>
-<h2>🎁 NEXUS LUCKY WHEEL</h2>
-<div class="wheelbox">
-<canvas id="wheel" width="320" height="320"></canvas>
-<br><br>
-<button id="spin" onclick="spinWheel()">🎡 CHAMBARAKNI AYLANDIRISH</button>
-<div id="result">Omadingizni sinab ko‘ring!</div>
-<p style="color:#aab8ce">Sovg‘alar demo rejimida ko‘rsatiladi.</p>
-</div>
+ <h2 id="wheelTitle">🎁 NEXUS LUCKY WHEEL</h2>
+ <div class="wheelbox">
+  <div class="pointer">▼</div>
+  <canvas id="wheel" width="640" height="640"></canvas>
+  <div class="chances" id="chances">🎟️ Imkoniyatlar: 3 / 3</div>
+  <button id="spin" onclick="spinWheel()">🎡 AYLANDIRISH</button>
+  <div id="result">Omadingizni sinab ko‘ring!</div>
+  <p class="note" id="wheelNote">Sizda 3 ta bepul imkoniyat bor. Sovg‘alar demo rejimida. Instagram obunachilari avtomatik berilmaydi.</p>
+ </div>
 </section>
 
 <footer>
-<h3 class="logo">NEXUS_UZ</h3>
-<p>Created by Shokhruz Ibodullayev</p>
-<p>© 2026 NEXUS_UZ. All rights reserved.</p>
+ <div class="logo">NEXUS_UZ</div>
+ <p>Gaming Universe | Uzbekistan</p>
+ <p>Created by Shokhruz Ibodullayev</p>
+ <p>© 2026 NEXUS_UZ. All rights reserved.</p>
 </footer>
 
 <script>
+
+/* GAME DATABASE */
+
 const games=[
-["PUBG Mobile","mobile","https://play.google.com/store/apps/details?id=com.tencent.ig"],
-["Minecraft","pc","https://www.minecraft.net/"],
-["Free Fire","mobile","https://play.google.com/store/apps/details?id=com.dts.freefireth"],
-["Roblox","mobile","https://www.roblox.com/"],
-["Call of Duty Mobile","mobile","https://www.callofduty.com/mobile"],
-["GTA V","pc","https://www.rockstargames.com/gta-v"],
-["GTA San Andreas","mobile","https://www.rockstargames.com/games/sanandreas"],
-["eFootball","mobile","https://www.konami.com/efootball/"],
-["FC Mobile","mobile","https://www.ea.com/games/ea-sports-fc/fc-mobile"],
-["Among Us","mobile","https://www.innersloth.com/games/among-us/"],
-["Asphalt Legends","mobile","https://asphaltlegends.com/"],
-["Subway Surfers","mobile","https://sybogames.com/subway-surfers/"],
-["Clash of Clans","mobile","https://supercell.com/en/games/clashofclans/"],
-["Brawl Stars","mobile","https://supercell.com/en/games/brawlstars/"],
-["Stumble Guys","mobile","https://www.stumbleguys.com/"],
-["Terraria","pc","https://terraria.org/"]
+{
+name:"PUBG Mobile",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.tencent.ig",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"
+},
+{
+name:"Minecraft",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe",
+img:"https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg"
+},
+{
+name:"Free Fire",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.dts.freefireth",
+img:"https://placehold.co/600x350/17243b/00e5ff?text=FREE+FIRE"
+},
+{
+name:"Roblox",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.roblox.client",
+img:"https://images.igdb.com/igdb/image/upload/t_cover_big/co1rba.jpg"
+},
+{
+name:"Call of Duty Mobile",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter",
+img:"https://placehold.co/600x350/17243b/00e5ff?text=CALL+OF+DUTY"
+},
+{
+name:"GTA V",
+cat:"pc",
+url:"https://www.rockstargames.com/gta-v",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+},
+{
+name:"GTA San Andreas",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.rockstargames.gtasa",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/12120/header.jpg"
+},
+{
+name:"eFootball",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=jp.konami.pesam",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1665460/header.jpg"
+},
+{
+name:"EA SPORTS FC Mobile",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.ea.gp.fifamobile",
+img:"https://placehold.co/600x350/17243b/00e5ff?text=FC+MOBILE"
+},
+{
+name:"Among Us",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.innersloth.spacemafia",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/945360/header.jpg"
+},
+{
+name:"Asphalt Legends",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftA9HM",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1815780/header.jpg"
+},
+{
+name:"Subway Surfers",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf",
+img:"https://placehold.co/600x350/17243b/00e5ff?text=SUBWAY+SURFERS"
+},
+{
+name:"Clash of Clans",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.supercell.clashofclans",
+img:"https://placehold.co/600x350/17243b/00e5ff?text=CLASH+OF+CLANS"
+},
+{
+name:"Brawl Stars",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.supercell.brawlstars",
+img:"https://placehold.co/600x350/17243b/00e5ff?text=BRAWL+STARS"
+},
+{
+name:"Stumble Guys",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.kitkagames.fallbuddies",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1677740/header.jpg"
+},
+{
+name:"Terraria",
+cat:"mobile",
+url:"https://play.google.com/store/apps/details?id=com.and.games505.TerrariaPaid",
+img:"https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg"
+}
 ];
 
-const images={
-"PUBG Mobile":"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg",
-"Minecraft":"https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg",
-"Free Fire":"https://play-lh.googleusercontent.com/4xWk1wqZJQw",
-"Roblox":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1rba.jpg",
-"Call of Duty Mobile":"https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg",
-"GTA V":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmu.jpg",
-"GTA San Andreas":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1wyy.jpg",
-"eFootball":"https://images.igdb.com/igdb/image/upload/t_cover_big/co6v0h.jpg",
-"FC Mobile":"https://images.igdb.com/igdb/image/upload/t_cover_big/co7p5n.jpg",
-"Among Us":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7f.jpg",
-"Asphalt Legends":"https://images.igdb.com/igdb/image/upload/t_cover_big/co5s9j.jpg",
-"Subway Surfers":"https://images.igdb.com/igdb/image/upload/t_cover_big/co5w7g.jpg",
-"Clash of Clans":"https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
-"Brawl Stars":"https://images.igdb.com/igdb/image/upload/t_cover_big/co2l7z.jpg",
-"Stumble Guys":"https://images.igdb.com/igdb/image/upload/t_cover_big/co4h3j.jpg",
-"Terraria":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1t6f.jpg"
-};
+/* TRANSLATIONS */
 
 const translations={
-uz:{welcome:"O‘yinlar olamiga xush kelibsiz!",title:"🎮 O‘yinlar katalogi",search:"O‘yin qidirish...",all:"Barcha o‘yinlar",play:"Rasmiy sahifa"},
-en:{welcome:"Welcome to the world of gaming!",title:"🎮 Game Library",search:"Search games...",all:"All games",play:"Official website"},
-ru:{welcome:"Добро пожаловать в мир игр!",title:"🎮 Каталог игр",search:"Поиск игр...",all:"Все игры",play:"Официальный сайт"}
+uz:{
+welcome:"O‘yinlar olamiga xush kelibsiz!",
+explore:"O‘yinlarni ko‘rish",
+title:"🎮 O‘YINLAR KATALOGI",
+search:"O‘yin nomini yozing...",
+all:"Barcha o‘yinlar",
+play:"Google Play / Rasmiy sayt",
+wheel:"🎁 NEXUS LUCKY WHEEL",
+spin:"🎡 AYLANDIRISH",
+chances:"🎟️ Imkoniyatlar: ",
+start:"Omadingizni sinab ko‘ring!",
+note:"Sizda 3 ta bepul imkoniyat bor. Sovg‘alar demo rejimida. Instagram obunachilari avtomatik berilmaydi.",
+ended:"Imkoniyatlaringiz tugadi!",
+empty:"O‘yin topilmadi"
+},
+en:{
+welcome:"Welcome to the gaming universe!",
+explore:"Explore Games",
+title:"🎮 GAME LIBRARY",
+search:"Search for a game...",
+all:"All games",
+play:"Google Play / Official site",
+wheel:"🎁 NEXUS LUCKY WHEEL",
+spin:"🎡 SPIN",
+chances:"🎟️ Chances: ",
+start:"Try your luck!",
+note:"You have 3 free chances. Demo prizes only. Instagram followers are not automatically delivered.",
+ended:"No chances left!",
+empty:"No games found"
+},
+ru:{
+welcome:"Добро пожаловать в мир игр!",
+explore:"Смотреть игры",
+title:"🎮 КАТАЛОГ ИГР",
+search:"Введите название игры...",
+all:"Все игры",
+play:"Google Play / Официальный сайт",
+wheel:"🎁 NEXUS LUCKY WHEEL",
+spin:"🎡 КРУТИТЬ",
+chances:"🎟️ Попытки: ",
+start:"Испытайте удачу!",
+note:"У вас 3 бесплатные попытки. Призы демонстрационные. Подписчики Instagram автоматически не предоставляются.",
+ended:"Попытки закончились!",
+empty:"Игры не найдены"
+}
 };
 
+let lang="uz";
+
+/* GAME CARDS */
+
 function renderGames(){
-const lang=document.getElementById("language").value;
+
 const q=document.getElementById("search").value.toLowerCase();
 const cat=document.getElementById("category").value;
-document.getElementById("games").innerHTML="";
-games.filter(g=>g[0].toLowerCase().includes(q)&&(cat==="all"||g[1]===cat)).forEach(g=>{
-const card=document.createElement("div");
+const box=document.getElementById("games");
+box.innerHTML="";
+
+const filtered=games.filter(g=>
+g.name.toLowerCase().includes(q)&&
+(cat==="all"||g.cat===cat)
+);
+
+if(!filtered.length){
+box.innerHTML='<div class="empty">'+translations[lang].empty+'</div>';
+return;
+}
+
+filtered.forEach(g=>{
+
+const card=document.createElement("article");
 card.className="game";
+
 const img=document.createElement("img");
-img.src=images[g[0]];
-img.alt=g[0];
+img.src=g.img;
+img.alt=g.name;
 img.loading="lazy";
-img.onerror=()=>img.src="https://placehold.co/400x300/121d30/00e5ff?text=NEXUS+GAME";
+
+img.onerror=()=>{
+img.src="https://placehold.co/600x350/17243b/00e5ff?text="+encodeURIComponent(g.name);
+};
+
 const title=document.createElement("h3");
-title.textContent=g[0];
+title.textContent=g.name;
+
 const type=document.createElement("p");
-type.textContent=g[1].toUpperCase();
+type.textContent=g.cat.toUpperCase();
+
 const btn=document.createElement("button");
 btn.textContent=translations[lang].play;
-btn.onclick=()=>window.open(g[2],"_blank");
+btn.onclick=()=>window.open(g.url,"_blank","noopener,noreferrer");
+
 card.append(img,title,type,btn);
-document.getElementById("games").append(card);
+box.append(card);
+
 });
 }
+
+/* LANGUAGE */
 
 function changeLanguage(){
-const t=translations[document.getElementById("language").value];
+
+lang=document.getElementById("language").value;
+const t=translations[lang];
+
 document.getElementById("welcome").textContent=t.welcome;
-document.getElementById("gamesTitle").textContent=t.title;
+document.getElementById("explore").textContent=t.explore;
+document.getElementById("gameTitle").textContent=t.title;
 document.getElementById("search").placeholder=t.search;
+document.getElementById("allText").textContent=t.all;
+document.getElementById("wheelTitle").textContent=t.wheel;
+document.getElementById("spin").textContent=t.spin;
+document.getElementById("wheelNote").textContent=t.note;
+
+if(chances>0){
+document.getElementById("result").textContent=t.start;
+}
+
+updateChances();
 renderGames();
 }
+
 renderGames();
 
-const prizes=["10 Instagram obunachi","Yana bir imkoniyat","NEXUS BONUS","Omadli kun","Maxsus sovg‘a","Yana bir imkoniyat"];
-const colors=["#00d9ff","#925cff","#ffcc33","#e94b91","#25c47b","#ff7139"];
+/* LUCKY WHEEL */
+
+const prizes=[
+"10 Instagram obunachi",
+"NEXUS BONUS",
+"Yana bir imkoniyat",
+"Maxsus sovg‘a",
+"Omadli kun",
+"Yana bir imkoniyat"
+];
+
+const colors=[
+"#00d9ff",
+"#925cff",
+"#ffcc33",
+"#e94b91",
+"#25c47b",
+"#ff7139"
+];
+
 const canvas=document.getElementById("wheel");
 const ctx=canvas.getContext("2d");
-let rotation=0,busy=false;
+
+const total=prizes.length;
+const slice=2*Math.PI/total;
+
+let rotation=0;
+let busy=false;
+
+let chances=3;
+
+try{
+const saved=localStorage.getItem("nexus_wheel_chances");
+if(saved!==null){
+const n=Number(saved);
+if(Number.isInteger(n)&&n>=0&&n<=3)chances=n;
+}
+}catch(e){}
+
+/* DRAW WHEEL */
 
 function drawWheel(){
-ctx.clearRect(0,0,320,320);
-prizes.forEach((p,i)=>{
-let start=rotation+i*2*Math.PI/prizes.length;
-let end=rotation+(i+1)*2*Math.PI/prizes.length;
-ctx.beginPath();ctx.moveTo(160,160);
-ctx.arc(160,160,150,start,end);
-ctx.fillStyle=colors[i];ctx.fill();
-ctx.save();ctx.translate(160,160);ctx.rotate(start+(end-start)/2);
-ctx.fillStyle="#080b14";ctx.font="bold 11px Arial";
-ctx.textAlign="right";ctx.fillText(p,138,4);ctx.restore();
+
+ctx.clearRect(0,0,640,640);
+
+prizes.forEach((prize,i)=>{
+
+const a=rotation+i*slice;
+const b=a+slice;
+
+ctx.beginPath();
+ctx.moveTo(320,320);
+ctx.arc(320,320,295,a,b);
+ctx.closePath();
+
+ctx.fillStyle=colors[i];
+ctx.fill();
+
+ctx.strokeStyle="#ffffff";
+ctx.lineWidth=3;
+ctx.stroke();
+
+ctx.save();
+ctx.translate(320,320);
+ctx.rotate(a+slice/2);
+
+ctx.fillStyle="#08101c";
+ctx.font="bold 22px Arial";
+ctx.textAlign="right";
+ctx.fillText(prize,270,8);
+
+ctx.restore();
+
 });
-ctx.beginPath();ctx.arc(160,160,23,0,Math.PI*2);
-ctx.fillStyle="#fff";ctx.fill();
-ctx.fillStyle="#080b14";ctx.font="bold 14px Arial";
-ctx.textAlign="center";ctx.fillText("N",160,165);
-ctx.fillStyle="#fff";
-ctx.beginPath();ctx.moveTo(160,0);ctx.lineTo(145,25);ctx.lineTo(175,25);ctx.fill();
+
+ctx.beginPath();
+ctx.arc(320,320,45,0,Math.PI*2);
+ctx.fillStyle="#ffffff";
+ctx.fill();
+
+ctx.fillStyle="#08101c";
+ctx.font="bold 30px Arial";
+ctx.textAlign="center";
+ctx.fillText("N",320,330);
+
 }
+
 drawWheel();
 
+/* CHANCES */
+
+function updateChances(){
+
+document.getElementById("chances").textContent=
+translations[lang].chances+chances+" / 3";
+
+document.getElementById("spin").disabled=
+chances<=0||busy;
+
+if(chances<=0){
+document.getElementById("result").textContent=
+translations[lang].ended;
+}
+
+}
+
+/* SPIN */
+
 function spinWheel(){
-if(busy)return;
+
+if(busy||chances<=0)return;
+
 busy=true;
-document.getElementById("spin").disabled=true;
-let start=performance.now();
-let duration=4500;
-let initial=rotation;
-let extra=Math.PI*2*(5+Math.random()*4);
-let target=initial+extra;
+chances--;
+
+try{
+localStorage.setItem("nexus_wheel_chances",String(chances));
+}catch(e){}
+
+updateChances();
+
+const chosen=Math.floor(Math.random()*total);
+const pointer=-Math.PI/2;
+const center=(chosen+0.5)*slice;
+
+const current=((rotation%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+
+const desired=((pointer-center-current)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+
+const start=rotation;
+const target=start+Math.PI*2*6+desired;
+
+const startTime=performance.now();
+const duration=4800;
+
 function animate(now){
-let p=Math.min((now-start)/duration,1);
-let eased=1-Math.pow(1-p,4);
-rotation=initial+(target-initial)*eased;
+
+const progress=Math.min((now-startTime)/duration,1);
+const ease=1-Math.pow(1-progress,4);
+
+rotation=start+(target-start)*ease;
 drawWheel();
-if(p<1){requestAnimationFrame(animate)}
-else{
-busy=false;
-document.getElementById("spin").disabled=false;
-const index=Math.floor((2*Math.PI-((rotation%(2*Math.PI))+2*Math.PI)%(2*Math.PI))/(2*Math.PI/prizes.length))%prizes.length;
-document.getElementById("result").textContent="🎁 "+prizes[index];
-}
-}
+
+if(progress<1){
 requestAnimationFrame(animate);
+}else{
+
+busy=false;
+
+document.getElementById("result").textContent=
+"🎁 "+prizes[chosen];
+
+updateChances();
+
 }
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+updateChances();
+
 </script>
 </body>
 </html>
